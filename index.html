@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Student Skill Exchange</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================================================
+       NAVBAR
+  ================================================ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#" onclick="showPage('home')">
+        <i class="bi bi-lightning-charge-fill me-1"></i>Skill<span>Swap</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" id="nav-home"     href="#" onclick="showPage('home')">    <i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-search"   href="#" onclick="showPage('search')">  <i class="bi bi-search me-1"></i>Find Skills</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-sessions" href="#" onclick="showPage('sessions')"><i class="bi bi-calendar3 me-1"></i>Sessions</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-chat"     href="#" onclick="showPage('chat')">    <i class="bi bi-chat-dots me-1"></i>Messages</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-profile"  href="#" onclick="showPage('profile')"> <i class="bi bi-person me-1"></i>Profile</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <span class="nav-link" style="font-size:.85rem;color:var(--brand-muted);">Hey, Nikita 👋</span>
+          <a class="nav-link btn-nav-cta" href="#" onclick="showPage('profile')">My Profile</a>
+          <button id="theme-toggle" class="btn btn-sm btn-outline-secondary">
+           <i class="bi bi-moon-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ================================================
+       PAGE: HOME
+  ================================================ -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero py-0">
+      <div class="container py-5">
+        <div class="hero-badge"><i class="bi bi-stars"></i> Learn by Teaching — Teach by Learning</div>
+        <h1>Exchange Skills,<br>Grow Together</h1>
+        <p>A student community where you teach what you know and learn what you don't. No money, just skill trades.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button class="btn-hero-primary" onclick="showPage('profile')"><i class="bi bi-person-plus me-2"></i>Create Profile</button>
+          <button class="btn-hero-secondary" onclick="showPage('search')"><i class="bi bi-search me-2"></i>Browse Skills</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="stat-strip">
+      <div class="container">
+        <div class="row text-center g-3">
+          <div class="col-6 col-md-3"><div class="stat-num">2,400+</div><div class="stat-label">Students</div></div>
+          <div class="col-6 col-md-3"><div class="stat-num">380+</div><div class="stat-label">Skills Listed</div></div>
+          <div class="col-6 col-md-3"><div class="stat-num">1,900+</div><div class="stat-label">Sessions Done</div></div>
+          <div class="col-6 col-md-3"><div class="stat-num">4.8 ★</div><div class="stat-label">Avg Rating</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Skills -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-4">
+          <div class="section-eyebrow">Trending Now</div>
+          <h2 class="section-title">Skills being exchanged</h2>
+          <p class="section-subtitle">Browse what students are actively teaching right now</p>
+        </div>
+        <div class="row g-3" id="home-skill-cards">
+          <!-- Rendered by JS: renderHomeCards() -->
+        </div>
+        <div class="text-center mt-4">
+          <button class="btn-outline-custom" onclick="showPage('search')"><i class="bi bi-grid me-2"></i>Browse All Skills</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- How It Works -->
+    <section style="background:var(--brand-soft);">
+      <div class="container">
+        <div class="text-center mb-4">
+          <div class="section-eyebrow">Simple Process</div>
+          <h2 class="section-title">How SkillSwap works</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3">
+            <div class="step-card h-100">
+              <div class="step-num">1</div>
+              <i class="bi bi-person-plus fs-4 text-primary mb-2 d-block"></i>
+              <h6>Create your profile</h6>
+              <p>Add your skills, your learning goals, and a short bio so others can find you.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="step-card h-100">
+              <div class="step-num">2</div>
+              <i class="bi bi-search fs-4 text-primary mb-2 d-block"></i>
+              <h6>Find a match</h6>
+              <p>Search for students who teach what you want to learn and offer what they need.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="step-card h-100">
+              <div class="step-num">3</div>
+              <i class="bi bi-calendar-check fs-4 text-primary mb-2 d-block"></i>
+              <h6>Book a session</h6>
+              <p>Request a 1-hour session. Chat to agree on time, medium (online/offline), and goals.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="step-card h-100">
+              <div class="step-num">4</div>
+              <i class="bi bi-star fs-4 text-primary mb-2 d-block"></i>
+              <h6>Rate and grow</h6>
+              <p>Leave a review, earn badges, and keep building your skill exchange streak.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- end #page-home -->
+
+
+  <!-- ================================================
+       PAGE: PROFILE
+  ================================================ -->
+  <div id="page-profile" class="page">
+
+    <div class="profile-header text-center">
+      <div class="container">
+        <div class="profile-avatar-lg mx-auto">NP</div>
+        <h4 class="fw-bold mb-1">Nikita Patil</h4>
+        <p style="opacity:.85;font-size:.9rem;">MCA Graduate • Backend Developer • Pune University</p>
+      </div>
+    </div>
+
+    <div class="container" style="max-width:780px;">
+      <div class="profile-card">
+        <div class="row g-4">
+
+          <!-- Left: Edit Info -->
+          <div class="col-md-5">
+            <h6 class="fw-bold mb-3"><i class="bi bi-person-circle me-2 text-primary"></i>Edit Profile</h6>
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" value="Nikita Patil" id="inp-name" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Department</label>
+              <input type="text" class="form-control" value="Master of Computer Applications" id="inp-dept" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Year</label>
+              <select class="form-select" id="inp-year">
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option selected>Passout</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Bio</label>
+              <textarea class="form-control" rows="3" id="inp-bio">Passionate about coding and always looking to learn new creative skills. Let's swap!</textarea>
+            </div>
+            <button class="btn-primary-custom w-100" onclick="saveProfile()">
+              <i class="bi bi-check-lg me-2"></i>Save Profile
+            </button>
+          </div>
+
+          <!-- Right: Skills & Stats -->
+          <div class="col-md-7">
+            <h6 class="fw-bold mb-3"><i class="bi bi-lightning-charge me-2 text-primary"></i>Skills I Can Teach</h6>
+            <div id="teach-skills-container" class="mb-2">
+              <span class="skill-pill-edit">JavaScript <span class="remove" onclick="removeSkill(this)">✕</span></span>
+              <span class="skill-pill-edit">React <span class="remove" onclick="removeSkill(this)">✕</span></span>
+              <span class="skill-pill-edit">Git & GitHub <span class="remove" onclick="removeSkill(this)">✕</span></span>
+            </div>
+            <div class="d-flex gap-2 mb-4">
+              <input type="text" class="form-control" placeholder="Add a skill…" id="new-teach-skill"
+                onkeypress="if(event.key==='Enter') addSkill('teach')" />
+              <button class="btn-primary-custom" onclick="addSkill('teach')"><i class="bi bi-plus"></i></button>
+            </div>
+
+            <h6 class="fw-bold mb-3"><i class="bi bi-book me-2 text-primary"></i>Skills I Want to Learn</h6>
+            <div id="learn-skills-container" class="mb-2">
+              <span class="skill-pill-edit learn-pill">Photoshop <span class="remove" onclick="removeSkill(this)">✕</span></span>
+              <span class="skill-pill-edit learn-pill">Guitar <span class="remove" onclick="removeSkill(this)">✕</span></span>
+            </div>
+            <div class="d-flex gap-2 mb-4">
+              <input type="text" class="form-control" placeholder="What do you want to learn?" id="new-learn-skill"
+                onkeypress="if(event.key==='Enter') addSkill('learn')" />
+              <button class="btn-outline-custom" onclick="addSkill('learn')"><i class="bi bi-plus"></i></button>
+            </div>
+
+            <h6 class="fw-bold mb-3"><i class="bi bi-graph-up me-2 text-primary"></i>My Stats</h6>
+            <div class="row g-2 text-center">
+              <div class="col-4">
+                <div class="stat-mini-card">
+                  <div class="stat-mini-num" style="color:var(--brand-primary);">7</div>
+                  <div class="stat-mini-label">Sessions taught</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="stat-mini-card" style="background:#f0fdf4;">
+                  <div class="stat-mini-num" style="color:#15803d;">5</div>
+                  <div class="stat-mini-label">Sessions learned</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="stat-mini-card" style="background:#fffbeb;">
+                  <div class="stat-mini-num" style="color:#b45309;">4.9★</div>
+                  <div class="stat-mini-label">Avg rating</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end #page-profile -->
+
+
+  <!-- ================================================
+       PAGE: SEARCH / FIND SKILLS
+  ================================================ -->
+  <div id="page-search" class="page">
+
+    <div class="search-page-header">
+      <div class="container" style="max-width:720px;">
+        <h4 class="fw-bold mb-1">Find Skills</h4>
+        <p style="color:var(--brand-muted);font-size:.9rem;margin-bottom:1.25rem;">Search for students who can teach what you want to learn</p>
+        <div class="search-bar-wrap">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Search Java, Photoshop, Guitar…" id="search-input" oninput="filterResults()" />
+        </div>
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <span class="filter-chip active" onclick="setFilter(this,'all')">All Skills</span>
+          <span class="filter-chip" onclick="setFilter(this,'tech')">    <i class="bi bi-cpu me-1"></i>Tech</span>
+          <span class="filter-chip" onclick="setFilter(this,'design')">  <i class="bi bi-palette me-1"></i>Design</span>
+          <span class="filter-chip" onclick="setFilter(this,'language')"><i class="bi bi-translate me-1"></i>Language</span>
+          <span class="filter-chip" onclick="setFilter(this,'music')">   <i class="bi bi-music-note me-1"></i>Music</span>
+          <span class="filter-chip" onclick="setFilter(this,'business')"><i class="bi bi-briefcase me-1"></i>Business</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mt-4" style="max-width:720px;">
+      <div id="search-results" class="d-flex flex-column gap-3">
+        <!-- Rendered by JS: filterResults() -->
+      </div>
+    </div>
+
+  </div><!-- end #page-search -->
+
+
+  <!-- ================================================
+       PAGE: SESSIONS
+  ================================================ -->
+  <div id="page-sessions" class="page">
+
+    <div class="search-page-header">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h4 class="fw-bold mb-1">My Sessions</h4>
+            <p style="color:var(--brand-muted);font-size:.9rem;margin:0;">Manage your learning and teaching sessions</p>
+          </div>
+          <button class="btn-primary-custom" onclick="openBookModal()">
+            <i class="bi bi-plus-lg me-2"></i>Request Session
+          </button>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <span class="filter-chip active" onclick="filterSessions('all',this)">All</span>
+          <span class="filter-chip" onclick="filterSessions('upcoming',this)">Upcoming</span>
+          <span class="filter-chip" onclick="filterSessions('pending',this)">Pending</span>
+          <span class="filter-chip" onclick="filterSessions('completed',this)">Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mt-4" id="sessions-list">
+      <!-- Rendered by JS: renderSessions() -->
+    </div>
+
+  </div><!-- end #page-sessions -->
+
+
+  <!-- ================================================
+       PAGE: CHAT / MESSAGES
+  ================================================ -->
+  <div id="page-chat" class="page">
+
+    <div class="search-page-header">
+      <div class="container">
+        <h4 class="fw-bold mb-0">Messages</h4>
+        <p style="color:var(--brand-muted);font-size:.88rem;margin:0;">Chat with students before and after sessions</p>
+      </div>
+    </div>
+
+    <div class="container mt-3">
+      <div class="row g-0 chat-container">
+
+        <!-- Contact List -->
+        <div class="col-md-4 chat-list" id="chat-list">
+          <!-- Rendered by JS: renderChat() -->
+        </div>
+
+        <!-- Chat Window -->
+        <div class="col-md-8 chat-window">
+          <!-- Header -->
+          <div class="chat-header" id="chat-header">
+            <div class="avatar av-purple" id="chat-av">AP</div>
+            <div>
+              <div class="chat-header-name" id="chat-name">Arjun Patel</div>
+              <div class="chat-header-sub"  id="chat-skill">Teaching: Java</div>
+            </div>
+            <div class="ms-auto">
+              <button class="btn-outline-custom" style="padding:.35rem .9rem;font-size:.78rem;" onclick="openRatingModal()">
+                <i class="bi bi-star me-1"></i>Rate
+              </button>
+            </div>
+          </div>
+          <!-- Messages -->
+          <div class="chat-messages" id="chat-messages"></div>
+          <!-- Input Bar -->
+          <div class="chat-input-bar">
+            <input type="text" placeholder="Type a message…" id="chat-inp"
+              onkeypress="if(event.key==='Enter') sendMessage()" />
+            <button class="btn-send" onclick="sendMessage()"><i class="bi bi-send"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end #page-chat -->
+
+
+  <!-- ================================================
+       MODAL: Book Session
+  ================================================ -->
+  <div class="modal-overlay" id="modal-book">
+    <div class="modal-box">
+      <div class="d-flex justify-content-between align-items-start mb-1">
+        <h5>Request a Session</h5>
+        <span class="modal-close" onclick="closeModal('modal-book')"><i class="bi bi-x"></i></span>
+      </div>
+      <p class="modal-subtitle">Fill in the details and the student will confirm.</p>
+
+      <div class="mb-3">
+        <label class="form-label">Student to learn from</label>
+        <select class="form-select" id="modal-student">
+          <option>Arjun Patel — Java</option>
+          <option>Bhavna Kaur — Photoshop</option>
+          <option>Chirag Shah — Python</option>
+          <option>Divya Mehta — Excel</option>
+          <option>Esha Rane — Guitar</option>
+          <option>Farhan Khan — French</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Preferred Date & Time</label>
+        <input type="datetime-local" class="form-control" id="modal-datetime" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Session Mode</label>
+        <select class="form-select" id="modal-mode">
+          <option>Online (Google Meet)</option>
+          <option>Offline (College Library)</option>
+          <option>Offline (Canteen / Common Room)</option>
+        </select>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Your goal for this session</label>
+        <textarea class="form-control" rows="2" id="modal-goal"
+          placeholder="e.g. Understand OOP concepts and solve 2 practice problems"></textarea>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn-primary-custom flex-fill" onclick="submitSession()">
+          <i class="bi bi-send me-2"></i>Send Request
+        </button>
+        <button class="btn-outline-custom" onclick="closeModal('modal-book')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       MODAL: Rate & Review
+  ================================================ -->
+  <div class="modal-overlay" id="modal-rating">
+    <div class="modal-box">
+      <div class="d-flex justify-content-between align-items-start mb-1">
+        <h5>Rate Your Session</h5>
+        <span class="modal-close" onclick="closeModal('modal-rating')"><i class="bi bi-x"></i></span>
+      </div>
+      <p class="modal-subtitle">Help others with your honest feedback</p>
+
+      <div class="mb-3 text-center">
+        <div style="font-size:.85rem;color:var(--brand-muted);margin-bottom:.5rem;">Overall rating</div>
+        <div class="rating-input justify-content-center">
+          <input type="radio" name="rating" id="r5" value="5"><label for="r5"><i class="bi bi-star-fill"></i></label>
+          <input type="radio" name="rating" id="r4" value="4"><label for="r4"><i class="bi bi-star-fill"></i></label>
+          <input type="radio" name="rating" id="r3" value="3"><label for="r3"><i class="bi bi-star-fill"></i></label>
+          <input type="radio" name="rating" id="r2" value="2"><label for="r2"><i class="bi bi-star-fill"></i></label>
+          <input type="radio" name="rating" id="r1" value="1"><label for="r1"><i class="bi bi-star-fill"></i></label>
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Review (optional)</label>
+        <textarea class="form-control" rows="3" id="review-text"
+          placeholder="How was the session? What did you learn?"></textarea>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn-primary-custom flex-fill" onclick="submitRating()">
+          <i class="bi bi-check-lg me-2"></i>Submit Review
+        </button>
+        <button class="btn-outline-custom" onclick="closeModal('modal-rating')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <i class="bi bi-check-circle-fill"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="app.js"></script>
+
+
+ <!-- ================================================
+     FOOTER
+================================================ -->
+<footer class="footer-section mt-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Brand -->
+      <div class="col-md-4">
+        <h4 class="footer-logo">
+          <i class="bi bi-lightning-charge-fill"></i> SkillSwap
+        </h4>
+        <p class="footer-text">
+          A student community where learners teach and teachers learn.
+          Exchange skills, build connections, and grow together.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('search')">Find Skills</a></li>
+          <li><a href="#" onclick="showPage('sessions')">Sessions</a></li>
+          <li><a href="#" onclick="showPage('profile')">Profile</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-4">
+        <h5 class="footer-title">Connect With Us</h5>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/nikitarajput_nikku?igsh=dGFrbmFhbXl6YnBk"><i class="bi bi-instagram"></i></a>
+           <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.linkedin.com/in/nikita-patil-948754251/"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/Nikita-6767"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="text-center footer-bottom">
+      © 2026 SkillSwap. All Rights Reserved. Designed by Nikita Patil.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
